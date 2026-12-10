@@ -1,0 +1,14 @@
+# Pricing reference
+Verified against the visible country and channel-type pricing panels at https://tv.team/#plans on December 9, 2026 (America/Toronto).
+
+| Package | Original monthly USD | tv2u monthly USD (2×) | Displayed channels |
+| --- | ---: | ---: | ---: |
+| Mini | 1.20 | 2.40 | 444 |
+| Base | 1.90 | 3.80 | 2140 |
+| VIP - All Channels | 4.90 | 9.80 | 4275 |
+| Israel | 3.00 | 6.00 | 327 |
+| Russia | 1.90 | 3.80 | 1513 |
+| USA | 3.00 | 6.00 | 288 |
+| Optional sports | 1.50 | 3.00 | — |
+
+VIP includes all options. Country plans shown separately as requested. No annual discount or trial offered. Checkout is not connected.
