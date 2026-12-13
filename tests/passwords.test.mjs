@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {hashPassword,checkPassword,token,digest,validPassword} from '../lib/passwords.mjs';
+test('salted password hashes and verification',async()=>{const p='Test password for local QA only!';const a=await hashPassword(p),b=await hashPassword(p);assert.notEqual(a,b);assert.equal(await checkPassword(p,a),true);assert.equal(await checkPassword('Wrong test password!',a),false);assert.equal(await checkPassword(p,null),false);assert.equal(await checkPassword(p,'malformed'),false);assert.ok(!a.includes(p));});
+test('password policy and unguessable session tokens',()=>{assert.equal(validPassword('short'),false);assert.equal(validPassword('x'.repeat(129)),false);assert.equal(validPassword(null),false);const a=token(),b=token();assert.match(a,/^[\w-]{43}$/);assert.notEqual(a,b);assert.equal(digest(a).length,64);});

@@ -13,10 +13,10 @@ const save=async c=>request('/api/admin',admin,{method:'POST',headers:{Origin:ba
 let r=await save(client);assert.equal(r.status,200);const {id}=await r.json();
 assert.equal((await save(client)).status,409);
 assert.equal((await request('/api/playlist')).status,401);
-r=await request('/api/playlist',user);assert.equal(r.status,200);assert.equal((await r.json()).url,client.playlist_url);
-assert.equal((await request('/api/playlist',{'oai-authenticated-user-id':'other','oai-authenticated-user-email':'other@local.test'})).status,404);
+r=await request('/api/playlist',user);assert.equal(r.status,401); // Platform identity alone cannot authenticate a password-based client session.
+assert.equal((await request('/api/playlist',{'oai-authenticated-user-id':'other','oai-authenticated-user-email':'other@local.test'})).status,401);
 assert.equal((await save({...client,id,status:'suspended'})).status,200);
-assert.equal((await request('/api/playlist',user)).status,404);
+assert.equal((await request('/api/playlist',user)).status,401);
 assert.equal((await request('/api/admin',user,{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify(client)})).status,403);
 const portal=await (await request('/portal')).text();assert.ok(!portal.includes('data-view="admin"'));assert.ok(!portal.includes('id="admin"'));
 console.log('PASS: anonymous/client admin denial, owner access, CSRF rejection, create/update/duplicate handling, per-client playlist isolation, suspended-account denial, and removal of public admin preview. Test records are local only.');

@@ -1,0 +1,2 @@
+import {json} from '../../../../lib/admin';import {clientUser} from '../../../../lib/client-auth';
+export const dynamic='force-dynamic';export async function GET(request:Request){const c=await clientUser(request);if(!c)return json({error:'Sign in required.'},401);return json({client:{name:c.name,email:c.email},playlist:c.playlist_url?{label:c.playlist_label||'My playlist',url:c.playlist_url}:null});}

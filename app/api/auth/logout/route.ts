@@ -1,0 +1,2 @@
+import {database,json} from '../../../../lib/admin';import {validOrigin} from '../../../../lib/admin-policy.mjs';import {digest} from '../../../../lib/passwords.mjs';import {cookieToken,sessionResponse} from '../../../../lib/client-auth';
+export async function POST(request:Request){if(!validOrigin(request))return json({error:'Invalid request origin.'},403);const t=cookieToken(request);if(t)await database().prepare('DELETE FROM client_sessions WHERE token_hash=?').bind(digest(t)).run();return sessionResponse('',true);}
