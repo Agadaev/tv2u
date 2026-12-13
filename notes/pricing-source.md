@@ -15,3 +15,6 @@ VIP includes all options. Country plans shown separately as requested. No annual
 
 ## Second price increase
 User requested doubling the current prices again. Active monthly USD: Mini 4.80; Base 7.60; VIP 19.60; Israel 12.00; Russia 7.60; USA 12.00; optional sports 6.00. These supersede the tv2u prices in the table above. VIP still includes sports.
+
+## Country package revision — December 13, 2026
+User-set monthly USD prices supersede the earlier figures: Israeli 9.00; Russian 6.00; USA 9.00; new Canada package 9.00. Main plans and optional sports pricing unchanged. Canada channel count is omitted because it was not specified.
