@@ -6,6 +6,8 @@
 ## Client login
 `/portal/` provides email/password login. There is no open registration: the admin creates the account, then uses **Set up / reset login → Generate setup link**. Share this link directly with the intended client. It expires in 24 hours and is single-use. The client chooses a 12–128 character password. Creating a new link revokes the previous password and sessions.
 
+When Firebase is enabled, the administrator instead uses **Set up / reset login → Email Firebase invitation**. The server creates the matching Firebase Email/Password user when necessary and asks Firebase to send its password-reset email. This requires `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY` from a restricted Firebase service account. The client email must exactly match the active tv2u client record. The legacy setup link remains available only as a non-Firebase fallback.
+
 Passwords use salted scrypt (N=16384, r=8, p=5). Sessions use random 256-bit tokens, stored hashed server-side, in Secure/HttpOnly/SameSite=Lax host-only cookies. Sessions expire after seven days. Logout, reset, suspension, and email changes revoke access. Sign-in and setup attempts are throttled. State-changing requests require the same Origin. Client playlist lookup uses only the authenticated session's client ID.
 
 User approved a public landing/login page on December 12, 2026. Admin routes and account APIs remain authenticated; the public page contains no client data. Coinbase payments are still unavailable.
