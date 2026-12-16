@@ -1,7 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { database, json } from './admin';
 
-export type Provider='stripe'|'paypal'|'square'|'wise'|'coingate'|'btcpay'|'anypay';
+export type Provider='stripe'|'paypal'|'square'|'wise'|'coingate'|'btcpay'|'anypay'|'interac';
 const allowedAmounts=new Set([500,1000,2500,5000,10000]);
 export const configured=()=>({
  stripe:!!((env as any).STRIPE_SECRET_KEY&&(env as any).STRIPE_WEBHOOK_SECRET),
@@ -10,9 +10,12 @@ export const configured=()=>({
  wise:!!(wiseUrl()),
  coingate:!!((env as any).COINGATE_API_TOKEN),
  btcpay:!!((env as any).BTCPAY_SERVER_URL&&(env as any).BTCPAY_API_KEY&&(env as any).BTCPAY_STORE_ID&&(env as any).BTCPAY_WEBHOOK_SECRET),
- anypay:!!((env as any).ANYPAY_MERCHANT_ID&&(env as any).ANYPAY_SECRET_KEY)
+ anypay:!!((env as any).ANYPAY_MERCHANT_ID&&(env as any).ANYPAY_SECRET_KEY),
+ interac:!!(interacEmail()&&interacRate())
 });
 export function wiseUrl(){const value=String((env as any).WISE_PAYMENT_LINK_URL||'');try{const url=new URL(value);return url.protocol==='https:'&&(url.hostname==='wise.com'||url.hostname.endsWith('.wise.com'))?url.toString():''}catch{return ''}}
+export function interacEmail(){const value=String((env as any).INTERAC_PAYMENT_EMAIL||'').trim().toLowerCase();return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?value:''}
+export function interacRate(){const value=Number((env as any).INTERAC_USD_TO_CAD_RATE);return Number.isFinite(value)&&value>=1&&value<=2?value:0}
 export function paymentAmount(value:unknown){const cents=Math.round(Number(value)*100);if(!Number.isFinite(cents)||!allowedAmounts.has(cents))throw Error('Choose one of the available top-up amounts.');return cents;}
 export function paymentId(){return 'pay_'+crypto.randomUUID().replaceAll('-','');}
 export async function createPending(clientId:string,provider:Provider,amountCents:number){const id=paymentId(),now=new Date().toISOString();await database().prepare("INSERT INTO payments(id,client_id,provider,status,amount_cents,currency,created_at,updated_at) VALUES(?,?,?,'pending',?,'USD',?,?)").bind(id,clientId,provider,amountCents,now,now).run();return id;}
