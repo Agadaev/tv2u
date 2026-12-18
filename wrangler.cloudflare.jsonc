@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tv2u",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "no_bundle": true,
+  "rules": [
+    { "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }
+  ],
+  "assets": {
+    "directory": "dist/client"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tv2u",
+      "database_id": "e4fa0174-e0fd-42ab-9c20-2abf1fb943ac"
+    }
+  ],
+  "vars": {
+    "FIREBASE_PROJECT_ID": "tv2u-3ab80",
+    "FIREBASE_API_KEY": "AIzaSyBfgT2TVMjB-0ozPZmEH6wPHXtEofKzMZs",
+    "FIREBASE_APP_ID": "1:370622513298:web:88a33bcb0f722c5774e64b",
+    "FIREBASE_AUTH_DOMAIN": "tv2u-3ab80.firebaseapp.com",
+    "FIREBASE_MESSAGING_SENDER_ID": "370622513298"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

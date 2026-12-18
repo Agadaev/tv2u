@@ -2,12 +2,12 @@ import { adminAllowed, database, json } from '../../../lib/admin';
 import { validateClient, validOrigin } from '../../../lib/admin-policy.mjs';
 export const dynamic='force-dynamic';
 export async function GET(request:Request){
- if(!await adminAllowed())return json({error:'Access denied.'},403);
+ if(!await adminAllowed(request))return json({error:'Access denied.'},403);
  const results=await database().prepare('SELECT * FROM clients ORDER BY created_at DESC LIMIT 1000').all();
  return json({clients:results.results});
 }
 export async function POST(request:Request){
- if(!await adminAllowed())return json({error:'Access denied.'},403);
+ if(!await adminAllowed(request))return json({error:'Access denied.'},403);
  if(!validOrigin(request))return json({error:'Invalid request origin.'},403);
  if(!request.headers.get('content-type')?.startsWith('application/json'))return json({error:'JSON required.'},415);
  let body:any;try{const raw=await request.text();if(raw.length>10000)return json({error:'Request too large.'},413);body=JSON.parse(raw);}catch{return json({error:'Invalid request.'},400);}

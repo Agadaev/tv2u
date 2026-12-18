@@ -6,7 +6,7 @@ import {sendFirebaseInvitation} from '../../../../lib/firebase-admin';
 export const dynamic='force-dynamic';
 
 export async function POST(request:Request){
- if(!await adminAllowed())return json({error:'Access denied.'},403);
+ if(!await adminAllowed(request))return json({error:'Access denied.'},403);
  if(!validOrigin(request))return json({error:'Invalid request origin.'},403);
  let body:any;try{body=await readBody(request)}catch{return json({error:'Invalid request.'},400)}
  if(typeof body.id!=='string'||!/^[a-f0-9-]{36}$/.test(body.id))return json({error:'Invalid client ID.'},400);
