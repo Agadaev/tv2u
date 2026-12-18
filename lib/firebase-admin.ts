@@ -56,7 +56,7 @@ export async function sendFirebaseInvitation(email:string,name:string){
  let account:FirebaseAccount|undefined=lookup.users?.[0],created=false;
  if(account?.disabled)throw Error('This Firebase user is disabled. Enable it before sending an invitation.');
  if(!account){
-  const result=await adminRequest('accounts',{email,password:randomPassword(),displayName:name,emailVerified:false,disabled:false});
+  const result=await adminRequest('accounts',{email,password:randomPassword(),displayName:name,emailVerified:true,disabled:false});
   account={localId:result.localId,email:result.email};created=true;
  }
  const response=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${encodeURIComponent(apiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestType:'PASSWORD_RESET',email})});
